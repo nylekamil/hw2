@@ -15,16 +15,23 @@ std::string convToLower(std::string src)
     to a set of words based on the criteria given in the assignment **/
 std::set<std::string> parseStringToWords(string rawWords)
 {
-
-
-
-
-
-
-
-
-
-
+  std::string keyword; //string to add the seperated keywords into 
+  std::set<std::string> allKeywords; //the set that contains all of the keywords
+  for (size_t i=0; i < rawWords.size(); i++) { //loops through each char in rawWords
+    if (std::isalnum(rawWords[i])) { //check to see if it is a letter/digit 
+      keyword += std::tolower(rawWords[i]); //converts char to lowercase and adds to the keyword string
+    } else { //handles if it is not a letter/digit 
+      if (keyword.size() >= 2) { //makes sure it is 2 or more characters
+        allKeywords.insert(keyword); //add it to set that contains all of the keywords
+      } 
+      keyword.clear(); //clears keyword after adding it to set 
+    }
+  }
+  //make sure to add to keyword to set if ending on a keyword 
+  if (keyword.size() >= 2) {
+    allKeywords.insert(keyword); 
+  }
+  return allKeywords; 
 }
 
 /**************************************************

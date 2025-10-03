@@ -9,6 +9,7 @@
 #include "db_parser.h"
 #include "product_parser.h"
 #include "util.h"
+#include "mydatastore.h"
 
 using namespace std;
 struct ProdNameSorter {
@@ -29,7 +30,7 @@ int main(int argc, char* argv[])
      * Declare your derived DataStore object here replacing
      *  DataStore type to your derived type
      ****************/
-    DataStore ds;
+    MyDataStore ds;
 
 
 
@@ -100,6 +101,63 @@ int main(int argc, char* argv[])
                 done = true;
             }
 	    /* Add support for other commands here */
+            else if (cmd == "ADD") {
+              std::string username; 
+              int hitIndex; //index of result that is chosen
+              //read in username and number 
+              if (ss >> username >> hitIndex) {
+                //make sure hitIndex is betweeen 1 and number of results
+                if (hitIndex >= 1 && (size_t)hitIndex <= hits.size()) {
+                  //get product that user selects
+                  Product* selected = hits[hitIndex-1]; //need to -1
+                  //attempt to add product to cart 
+                  if (!ds.addToCart(username, selected)) {
+                  std::cout << "Invalid request" << std::endl; 
+                  }
+                } else {
+                  //invalid number 
+                  std::cout << "Invalid request" << std::endl;               
+                  }
+              } else {
+              //wrong format
+              std::cout << "Invalid request" << std::endl; 
+            }
+           } 
+           else if (cmd == "VIEWCART") {
+            std::string username; 
+            //read username 
+            if (ss >> username) {
+              std::vector<Product*> cart; 
+              //get cart content 
+              if (ds.viewCart(username, cart)) {
+                //show each item in cart
+                for (size_t i=0; i < cart.size(); ++i) {
+                  std::cout << "Item " << (i+1) << std::endl; 
+                  std::cout << cart[i]->displayString() << std::endl << std::endl; 
+                }
+              } else {
+                //could not find username
+                std::cout << "Invalid username" << std::endl; 
+              }
+            } else {
+              //format problem 
+              std::cout << "Invalid request" << std::endl; 
+            }
+          }
+          else if (cmd == "BUYCART") {
+            std::string username; 
+            //read username 
+            if (ss >> username) {
+              //try and buy all valid items in cart 
+              if (!ds.buyCart(username)) {
+                //could not find username 
+                std::cout << "Invalid username" << std::endl; 
+              }
+            } else {
+              //format problem 
+              std::cout << "Invalid request" << std::endl; 
+            }
+          }
 
 
 
@@ -112,6 +170,7 @@ int main(int argc, char* argv[])
     }
     return 0;
 }
+
 
 void displayProducts(vector<Product*>& hits)
 {

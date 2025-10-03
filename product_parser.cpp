@@ -130,10 +130,9 @@ std::string ProductBookParser::categoryID()
  */
 Product* ProductBookParser::makeProduct()
 {
-
-
+  //returns
+  return new Book(prodName_, price_, qty_, isbn_, author_); 
 }
-
 
 ProductClothingParser::ProductClothingParser()
 {
@@ -185,9 +184,8 @@ std::string ProductClothingParser::categoryID()
  */
 Product* ProductClothingParser::makeProduct()
 {
-
-
-
+  //returns
+  return new Clothing(prodName_, price_, qty_, size_, brand_); 
 }
 
 
@@ -245,6 +243,6 @@ std::string ProductMovieParser::categoryID()
  */
 Product* ProductMovieParser::makeProduct()
 {
-
-
+  //returns
+  return new Movie(prodName_, price_, qty_, genre_, rating_); 
 }

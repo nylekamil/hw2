@@ -13,7 +13,26 @@
 template <typename T>
 std::set<T> setIntersection(std::set<T>& s1, std::set<T>& s2)
 {
+  std::set<T>* smaller = &s1; //smaller set pointers
+  std::set<T>* larger = &s2; //larger set pointers
 
+  //find the smaller set with less elements
+  if (s1.size() < s2.size()){
+    smaller = &s1; 
+    larger = &s2; 
+  } else {
+    smaller = &s2; 
+    larger = &s1; 
+  }
+
+  std::set<T> output; //to hold the output 
+  //to go through the smaller set 
+  for (typename std::set<T>::iterator it = smaller->begin(); it != smaller->end(); ++it) {
+    if (larger->find(*it) != larger->end()) { //looks for the element from the smaller set in the larger set
+      output.insert(*it); //puts it in output set
+    } 
+  }
+  return output; 
 
 
 
@@ -22,11 +41,16 @@ std::set<T> setIntersection(std::set<T>& s1, std::set<T>& s2)
 template <typename T>
 std::set<T> setUnion(std::set<T>& s1, std::set<T>& s2)
 {
-
-
-
-
-
+  std::set<T> output; //to hold the output
+  //go through s1 and put them into the output set 
+  for (typename std::set<T>::iterator it = s1.begin(); it != s1.end(); ++it) {
+    output.insert(*it);
+  } 
+  //go through s2 and put them into the output set
+  for (typename std::set<T>::iterator it = s2.begin(); it != s2.end(); ++it) {
+    output.insert(*it);
+  } 
+  return output; 
 }
 
 /***********************************************/
